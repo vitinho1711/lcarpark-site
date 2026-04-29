@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LCarPark | Estética Automotiva Premium</title>
+    <link rel="icon" type="image/png" href="logo.png.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@300;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="scroll-progress"></div>
+    <header id="header">
+        <nav class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="logo">
+                LCAR<span class="highlight">PARK</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero" class="active">Início</a></li>
+                <li><a href="#services">Serviços</a></li>
+                <li><a href="#before-after">Antes e Depois</a></li>
+                <li><a href="#plans">Planos</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#location">Contato</a></li>
+            </ul>
+            <a href="https://wa.me/553183415680?text=Olá!%20Vim%20pelo%20site%20da%20LCarPark%20e%20gostaria%20de%20agendar%20uma%20avaliação%20para%20o%20meu%20veículo." class="btn btn-primary" style="padding: 10px 20px; font-size: 0.8rem;">
+                Agendar WhatsApp
+            </a>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="video.mp4.mp4" type="video/mp4">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-luxury-black-car-on-a-city-street-42583-large.mp4" type="video/mp4">
+            Seu navegador não suporta vídeos.
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="hero-logo reveal">
+                <img src="logo.png.png" alt="LCarPark Logo" style="max-width: 400px; width: 100%; height: auto;">
+            </div>
+            <h1 class="reveal" style="font-size: clamp(2.5rem, 10vw, 5rem); margin-top: 40px; line-height: 1.1;">O PADRÃO DE BRILHO<br><span class="highlight">QUE VOCÊ NUNCA VIU</span></h1>
+            <p class="reveal" style="font-size: 1.3rem; color: #fff; font-weight: 500;">Proteja seu investimento e recupere o prazer de dirigir um carro impecável todos os dias.</p>
+            <div class="hero-btns reveal" style="display: flex; gap: 20px; justify-content: center;">
+                <a href="https://wa.me/553183415680?text=Olá!%20Vim%20pelo%20site%20da%20LCarPark%20e%20gostaria%20de%20agendar%20uma%20avaliação%20para%20o%20meu%20veículo." class="btn btn-primary">Quero um orçamento gratuito</a>
+                <a href="#services" class="btn btn-outline">Nossos Segredos</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" style="padding: 120px 0; background: var(--bg-dark);">
+        <div class="container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
+            <div class="about-content reveal">
+                <h2 class="section-title" style="text-align: left; margin-bottom: 30px;">A <span class="highlight">LCarPark</span></h2>
+                <p style="font-size: 1.2rem; line-height: 1.8; color: #fff; margin-bottom: 20px; font-weight: 500;">
+                    Na LCarPark, acreditamos que seu carro é mais do que um meio de transporte — é um reflexo do seu sucesso e um investimento valioso. Por isso, não fazemos apenas limpeza; nós realizamos um resgate estético detalhado.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 25px;">
+                    Localizados em Belo Horizonte, nascemos da paixão por carros e da obsessão pela perfeição. Somos especialistas em estética automotiva de alto padrão, combinando as técnicas mais avançadas do mercado com produtos de linha mundial para entregar um brilho profundo e uma proteção que dura anos. Nosso compromisso é com a exclusividade e a satisfação de quem não aceita nada menos que o extraordinário.
+                </p>
+                <div style="display: flex; gap: 40px; margin-top: 40px;">
+                    <div style="text-align: center;">
+                        <h4 class="highlight" style="font-size: 2.5rem; font-weight: 900;">+500</h4>
+                        <p style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted);">Veículos Transformados</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <h4 class="highlight" style="font-size: 2.5rem; font-weight: 900;">100%</h4>
+                        <p style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted);">Satisfação Garantida</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual reveal" style="position: relative;">
+                <div style="width: 100%; height: 450px; background: url('logo.png.png') no-repeat center; background-size: contain; filter: drop-shadow(0 0 40px rgba(255,0,0,0.15));"></div>
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 120%; height: 120%; border: 1px solid rgba(255,0,0,0.1); border-radius: 50%; z-index: -1; animation: pulse 4s infinite;"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" style="padding: 100px 0;">
+        <div class="container">
+            <h2 class="section-title reveal">Serviços <span class="highlight">Especializados</span></h2>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-soap"></i></div>
+                    <h3>Renovação Interna</h3>
+                    <p>Eliminamos fungos, bactérias e o aspecto de "uso", devolvendo o cheiro e o toque de carro novo em cada detalhe.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-magic"></i></div>
+                    <h3>Correção de Pintura</h3>
+                    <p>Polimento técnico para eliminar riscos e revelar a cor real e o brilho espelhado que o seu veículo merece.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Vitrificação Premium</h3>
+                    <p>Nano camada de alta resistência que protege contra sol, ações químicas e do tempo, com alto poder de repelência.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-engine"></i></div>
+                    <h3>Técnica de Motor</h3>
+                    <p>Limpeza técnica com proteção de 4 meses contra oxidação de metais e ressecamento de borrachas e plásticos.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-tint"></i></div>
+                    <h3>Remoção Chuva Ácida</h3>
+                    <p>Eliminamos até 99,9% das manchas de chuva em todos os vidros, garantindo visibilidade total e segurança ao dirigir.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-award"></i></div>
+                    <h3>Padrão LCarPark</h3>
+                    <p>O detalhamento minucioso em cada fresta e emblema. Entregamos a perfeição que o seu investimento exige.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="plans" style="padding: 150px 0; background: #0a0a0a;">
+        <div class="container">
+            <h2 class="section-title reveal">Nossos <span class="highlight">Pacotes</span></h2>
+            <div class="plans-grid">
+                <div class="plan-card reveal">
+                    <h3>Vitrificação (1 Ano)</h3>
+                    <p style="font-size: 0.8rem; color: var(--primary-red); margin-bottom: 20px;">Proteção e Brilho</p>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Polimento Técnico</li>
+                        <li><i class="fas fa-check"></i> Vitrificação (Até 1 Ano)</li>
+                        <li><i class="fas fa-check"></i> Nano Camada Protetora</li>
+                        <li><i class="fas fa-check"></i> Repelência à Água e Sujeira</li>
+                    </ul>
+                    <a href="https://wa.me/553183415680?text=Olá!%20Vim%20pelo%20site%20da%20LCarPark%20e%20gostaria%20de%20agendar%20uma%20avaliação%20para%20o%20meu%20veículo." class="btn btn-outline" style="width: 100%;">Agendar 1 Ano</a>
+                </div>
+                <div class="plan-card featured reveal">
+                    <div class="badge">O Mais Desejado</div>
+                    <h3>Combo Premium (5 Anos)</h3>
+                    <p style="font-size: 0.8rem; color: var(--primary-red); margin-bottom: 20px;">Tratamento Completo</p>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Polimento Premium + Vitrificação 5 Anos</li>
+                        <li><i class="fas fa-check"></i> Vitrificação de Plásticos (Int/Ext)</li>
+                        <li><i class="fas fa-check"></i> Limpeza de Chassi + Caixas</li>
+                        <li><i class="fas fa-check"></i> Hidratação de Bancos de Couro</li>
+                        <li><i class="fas fa-check"></i> Técnica de Motor + Vitrificador</li>
+                    </ul>
+                    <a href="https://wa.me/553183415680?text=Olá!%20Vim%20pelo%20site%20da%20LCarPark%20e%20gostaria%20de%20agendar%20uma%20avaliação%20para%20o%20meu%20veículo." class="btn btn-primary" style="width: 100%;">Quero o Melhor</a>
+                </div>
+                <div class="plan-card reveal">
+                    <h3>Vitrificação (3 Anos)</h3>
+                    <p style="font-size: 0.8rem; color: var(--primary-red); margin-bottom: 20px;">Alta Performance</p>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Polimento Técnico</li>
+                        <li><i class="fas fa-check"></i> Vitrificação (Até 3 Anos)</li>
+                        <li><i class="fas fa-check"></i> Alta Resistência contra o Sol</li>
+                        <li><i class="fas fa-check"></i> Proteção contra Ações Químicas</li>
+                    </ul>
+                    <a href="https://wa.me/553183415680?text=Olá!%20Vim%20pelo%20site%20da%20LCarPark%20e%20gostaria%20de%20agendar%20uma%20avaliação%20para%20o%20meu%20veículo." class="btn btn-outline" style="width: 100%;">Agendar 3 Anos</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" style="padding: 100px 0; background: #000;">
+        <div class="container">
+            <h2 class="section-title reveal">Nossos <span class="highlight">Resultados</span></h2>
+            <div id="gallery-grid" class="gallery-grid">
+                <!-- As fotos serão carregadas via JavaScript -->
+            </div>
+            <div style="text-align: center; margin-top: 50px;">
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Veja mais do nosso dia a dia no Instagram</p>
+                <a href="https://www.instagram.com/lcarpark.oficial?igsh=aGZmMHUxajFuMDNm" target="_blank" class="btn btn-outline"><i class="fab fa-instagram"></i> Ver Instagram Oficial</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="brands" style="padding: 60px 0; background: #0a0a0a; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);">
+        <div class="container" style="display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 40px; opacity: 0.6;">
+            <span style="font-weight: 900; font-size: 1.2rem; color: var(--text-muted);">PARCEIROS:</span>
+            <div style="font-size: 1.5rem; font-weight: 800; letter-spacing: 2px;">VONIXX</div>
+            <div style="font-size: 1.5rem; font-weight: 800; letter-spacing: 2px;">3M</div>
+            <div style="font-size: 1.5rem; font-weight: 800; letter-spacing: 2px;">MEGUIAR'S</div>
+            <div style="font-size: 1.5rem; font-weight: 800; letter-spacing: 2px;">KOCH CHEMIE</div>
+        </div>
+    </section>
+
+    <section id="testimonials" style="padding: 150px 0;">
+        <div class="container">
+            <h2 class="section-title reveal">Quem Confia <span class="highlight">Aprova</span></h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <div class="stars-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Serviço impecável. Levei meu carro para vitrificação e o resultado superou todas as expectativas. O brilho é surreal."</p>
+                    <div class="client-info">
+                        <strong>Ricardo Silva</strong>
+                        <span>BMW 320i</span>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="stars-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"A higienização interna da LCarPark é outro nível. O carro voltou com cheiro de novo e cada detalhe foi cuidado."</p>
+                    <div class="client-info">
+                        <strong>Juliana Mendes</strong>
+                        <span>Range Rover Evoque</span>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="stars-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Melhor estética automotiva de BH. Atendimento de primeira e entrega rápida. Recomendo de olhos fechados."</p>
+                    <div class="client-info">
+                        <strong>Marcos Oliveira</strong>
+                        <span>Porsche Macan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" style="padding: 100px 0; background: #0a0a0a;">
+        <div class="container" style="max-width: 800px;">
+            <h2 class="section-title reveal">Dúvidas <span class="highlight">Frequentes</span></h2>
+            <div class="faq-list">
+                <div class="faq-item reveal">
+                    <div class="faq-question">Quanto tempo demora uma vitrificação? <i class="fas fa-plus"></i></div>
+                    <div class="faq-answer">Depende do estado da pintura, mas em média o processo leva de 2 a 3 dias para garantir a cura perfeita do produto.</div>
+                </div>
+                <div class="faq-item reveal">
+                    <div class="faq-question">Quais as formas de pagamento? <i class="fas fa-plus"></i></div>
+                    <div class="faq-answer">Aceitamos PIX, cartões de débito e parcelamos em até 10x sem juros no cartão de crédito.</div>
+                </div>
+                <div class="faq-item reveal">
+                    <div class="faq-question">Preciso agendar com antecedência? <i class="fas fa-plus"></i></div>
+                    <div class="faq-answer">Sim, trabalhamos com agendamento prévio para garantir a dedicação total que o seu veículo merece.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="location" style="padding: 100px 0;">
+        <div class="container">
+            <h2 class="section-title reveal">Onde <span class="highlight">Estamos</span></h2>
+            <div class="location-wrapper reveal">
+                <div class="location-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>Rua Valter Campolina Diniz, 100<br>Venda Nova, Belo Horizonte - MG</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <p>Segunda a Sexta: 08h às 18h<br>Sábado: 08h às 13h</p>
+                    </div>
+                    <a href="https://goo.gl/maps/placeholder" target="_blank" class="btn btn-outline">Abrir no Google Maps</a>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3753.567!2d-43.9!3d-19.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDQ4JzAwLjAiUyA0M8KwNTQnMDAuMCJX!5e0!3m2!1spt-BR!2sbr!4v1620000000000!5m2!1spt-BR!2sbr" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cta-final" style="padding: 120px 0; background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('video.mp4.mp4') center/cover; position: relative; overflow: hidden; border-top: 2px solid var(--primary-red);">
+        <div class="container" style="text-align: center; position: relative; z-index: 2;">
+            <h2 class="reveal" style="font-size: 3.5rem; font-weight: 900; margin-bottom: 20px;">O PRÓXIMO NÍVEL ESTÁ <span class="highlight">A UM CLIQUE</span></h2>
+            <p class="reveal" style="font-size: 1.2rem; color: #fff; max-width: 700px; margin: 0 auto 40px;">Não deixe o tempo apagar o brilho do seu carro. Recupere a presença e a proteção que só a LCarPark oferece.</p>
+            <a href="https://wa.me/553183415680?text=Olá!%20Vim%20pelo%20site%20da%20LCarPark%20e%20gostaria%20de%20agendar%20uma%20avaliação%20para%20o%20meu%20veículo." class="btn btn-primary reveal" style="padding: 25px 60px; font-size: 1.5rem;">QUERO MEU CARRO NOVO DE NOVO</a>
+        </div>
+    </section>
+
+    <footer class="reveal">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <img src="logo.png.png" alt="LCarPark Logo" style="max-width: 180px; margin-bottom: 20px;">
+                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">Referência em estética automotiva premium em Belo Horizonte. Cuidado artesanal com tecnologia de ponta.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navegação</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hero">Início</a></li>
+                        <li><a href="#services">Serviços</a></li>
+                        <li><a href="#plans">Pacotes</a></li>
+                        <li><a href="#testimonials">Depoimentos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Serviços</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">Vitrificação</a></li>
+                        <li><a href="#services">Polimento</a></li>
+                        <li><a href="#services">Higienização</a></li>
+                        <li><a href="#services">Estética de Motor</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Siga-nos</h4>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/lcarpark.oficial?igsh=aGZmMHUxajFuMDNm" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LCarPark Estética Automotiva. Todos os direitos reservados.</p>
+                <p style="font-size: 0.7rem; margin-top: 10px; color: #444;">Desenvolvido com excelência</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/553183415680" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="main.js"></script>
+</body>
+</html>
