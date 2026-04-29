@@ -78,30 +78,82 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// --- Dynamic Gallery Loading ---
+// --- Dynamic Gallery Loading with Categories ---
 const galleryGrid = document.getElementById('gallery-grid');
+
+// Mapeamento de categorias por arquivo (1-27 = fotos, 28-33 = vídeos)
+const galleryCategories = {
+    1: 'polimento', 2: 'polimento', 3: 'polimento',
+    4: 'higienizacao', 5: 'higienizacao', 6: 'higienizacao',
+    7: 'vitrificacao', 8: 'vitrificacao', 9: 'vitrificacao',
+    10: 'motor', 11: 'motor', 12: 'motor',
+    13: 'polimento', 14: 'polimento', 15: 'polimento',
+    16: 'higienizacao', 17: 'higienizacao', 18: 'higienizacao',
+    19: 'vitrificacao', 20: 'vitrificacao', 21: 'vitrificacao',
+    22: 'motor', 23: 'motor', 24: 'motor',
+    25: 'polimento', 26: 'higienizacao', 27: 'vitrificacao',
+    28: 'video', 29: 'video', 30: 'video',
+    31: 'video', 32: 'video', 33: 'video'
+};
+
 if (galleryGrid) {
-    // Carrega 33 arquivos (fotos e vídeos) da pasta /galeria
     for (let i = 1; i <= 33; i++) {
         const paddedIndex = i.toString().padStart(2, '0');
+        const category = galleryCategories[i] || 'polimento';
+        const isVideo = i >= 28;
+
         const item = document.createElement('div');
         item.className = 'gallery-item reveal';
-        
-        // Tenta carregar como imagem, se falhar tenta como vídeo
-        item.innerHTML = `
-            <img src="galeria/lcarpark-estetica-automotiva-${paddedIndex}.jpeg" 
-                 alt="Resultado LCarPark ${i}" 
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block'; this.nextElementSibling.src='galeria/lcarpark-estetica-automotiva-${paddedIndex}.mp4'">
-            <video src="" style="display:none; width:100%; height:100%; object-fit:cover;" muted loop onmouseover="this.play()" onmouseout="this.pause()"></video>
-        `;
-        galleryGrid.appendChild(item);
-        
-        // Importante: registrar o novo elemento no sistema de animação
-        if (typeof observer !== 'undefined') {
-            observer.observe(item);
+        item.dataset.category = category;
+
+        if (isVideo) {
+            item.innerHTML = `
+                <video src="galeria/lcarpark-estetica-automotiva-${paddedIndex}.mp4"
+                       muted loop playsinline
+                       onmouseover="this.play()" onmouseout="this.pause(); this.currentTime=0;">
+                </video>
+                <div class="item-overlay">
+                    <span style="color:#fff; font-size:0.75rem; font-weight:700; background:rgba(255,0,0,0.8); padding:4px 10px; border-radius:20px;">
+                        <i class="fas fa-play" style="margin-right:5px;"></i>Vídeo
+                    </span>
+                </div>
+            `;
+        } else {
+            item.innerHTML = `
+                <img src="galeria/lcarpark-estetica-automotiva-${paddedIndex}.jpeg"
+                     alt="Resultado LCarPark ${i}"
+                     loading="lazy">
+                <div class="item-overlay"></div>
+            `;
         }
+
+        galleryGrid.appendChild(item);
+        if (typeof observer !== 'undefined') observer.observe(item);
     }
+
+    // --- Filtro por Categoria ---
+    const categoryItems = document.querySelectorAll('.category-item');
+    categoryItems.forEach(cat => {
+        cat.addEventListener('click', () => {
+            // Atualiza item ativo na sidebar
+            categoryItems.forEach(c => c.classList.remove('active'));
+            cat.classList.add('active');
+
+            const filter = cat.dataset.filter;
+            const allItems = galleryGrid.querySelectorAll('.gallery-item');
+
+            allItems.forEach(item => {
+                if (filter === 'all' || item.dataset.category === filter) {
+                    item.style.display = 'block';
+                    item.style.animation = 'fadeIn 0.4s ease forwards';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
 }
+
 
 // --- FAQ Accordion ---
 const faqItems = document.querySelectorAll('.faq-item');

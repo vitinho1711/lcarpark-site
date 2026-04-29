@@ -164,8 +164,49 @@
     <section id="gallery" style="padding: 100px 0; background: #000;">
         <div class="container">
             <h2 class="section-title reveal">Nossos <span class="highlight">Resultados</span></h2>
-            <div id="gallery-grid" class="gallery-grid">
-                <!-- As fotos serão carregadas via JavaScript -->
+            <div class="gallery-wrapper">
+                <!-- Barra Lateral de Categorias -->
+                <aside class="gallery-sidebar reveal">
+                    <h4>Filtrar por</h4>
+                    <ul class="category-list">
+                        <li class="category-item active" data-filter="all">
+                            <span class="cat-icon"><i class="fas fa-th"></i></span>
+                            <span>Todos os Trabalhos</span>
+                        </li>
+                        <li class="category-item" data-filter="polimento">
+                            <span class="cat-icon"><i class="fas fa-circle"></i></span>
+                            <span>Polimento</span>
+                        </li>
+                        <li class="category-item" data-filter="vitrificacao">
+                            <span class="cat-icon"><i class="fas fa-shield-alt"></i></span>
+                            <span>Vitrificação</span>
+                        </li>
+                        <li class="category-item" data-filter="higienizacao">
+                            <span class="cat-icon"><i class="fas fa-soap"></i></span>
+                            <span>Higienização</span>
+                        </li>
+                        <li class="category-item" data-filter="motor">
+                            <span class="cat-icon"><i class="fas fa-cog"></i></span>
+                            <span>Limpeza de Motor</span>
+                        </li>
+                        <li class="category-item" data-filter="video">
+                            <span class="cat-icon"><i class="fas fa-film"></i></span>
+                            <span>Vídeos</span>
+                        </li>
+                    </ul>
+                    <div class="sidebar-cta">
+                        <p>Gostou do que viu?</p>
+                        <a href="https://wa.me/553183415680?text=Olá!%20Vim%20pelo%20site%20da%20LCarPark%20e%20gostaria%20de%20agendar%20uma%20avaliação%20para%20o%20meu%20veículo." class="btn btn-primary" style="width: 100%; margin-top: 15px; font-size: 0.85rem;">
+                            <i class="fab fa-whatsapp"></i> Agendar Agora
+                        </a>
+                    </div>
+                </aside>
+                <!-- Grade da Galeria -->
+                <div class="gallery-main">
+                    <div id="gallery-grid" class="gallery-grid">
+                        <!-- As fotos serão carregadas via JavaScript -->
+                    </div>
+                </div>
             </div>
             <div style="text-align: center; margin-top: 50px;">
                 <p style="color: var(--text-muted); margin-bottom: 20px;">Veja mais do nosso dia a dia no Instagram</p>
@@ -173,6 +214,7 @@
             </div>
         </div>
     </section>
+
 
     <section id="brands" style="padding: 60px 0; background: #0a0a0a; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);">
         <div class="container" style="display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 40px; opacity: 0.6;">
