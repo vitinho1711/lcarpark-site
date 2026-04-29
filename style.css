@@ -55,46 +55,145 @@ body {
 
 .highlight { color: var(--primary-red); }
 
-/* --- Header --- */
-header {
+/* --- Sidenav --- */
+.sidenav {
     position: fixed;
     top: 0;
-    width: 100%;
+    left: 0;
+    width: 220px;
+    height: 100vh;
+    background: #080808;
+    border-right: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    padding: 30px 15px;
     z-index: 1000;
-    padding: 25px 0;
-    transition: var(--transition);
-}
-
-header.scrolled {
-    background: rgba(5, 5, 5, 0.95);
+    transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
     backdrop-filter: blur(20px);
-    padding: 15px 0;
-    border-bottom: 1px solid var(--glass-border);
 }
 
-.logo {
+.sidenav-logo {
     font-family: var(--font-heading);
-    font-size: 1.8rem;
+    font-size: 1.5rem;
     font-weight: 900;
     letter-spacing: -1px;
+    padding: 10px 10px 30px;
+    border-bottom: 1px solid var(--glass-border);
+    margin-bottom: 20px;
 }
 
-.nav-links {
+.sidenav-links {
     display: flex;
-    gap: 35px;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
 }
 
-.nav-links a {
+.sidenav-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 14px;
+    border-radius: 10px;
     color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
     font-weight: 600;
-    text-transform: uppercase;
-    font-size: 0.85rem;
-    letter-spacing: 1px;
     transition: var(--transition);
+    border-left: 3px solid transparent;
+    letter-spacing: 0.5px;
 }
 
-.nav-links a:hover, .nav-links a.active {
+.sidenav-item:hover {
+    background: rgba(255,255,255,0.04);
+    color: #fff;
+    border-left-color: rgba(230,0,0,0.5);
+}
+
+.sidenav-item.active {
+    background: rgba(230,0,0,0.1);
+    color: #fff;
+    border-left-color: var(--primary-red);
+}
+
+.sidenav-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.05);
+    border-radius: 8px;
+    font-size: 0.85rem;
     color: var(--primary-red);
+    flex-shrink: 0;
+}
+
+.sidenav-item.active .sidenav-icon {
+    background: rgba(230,0,0,0.2);
+}
+
+.sidenav-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+/* Hamburger Button (mobile) */
+.sidebar-toggle {
+    display: none;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1100;
+    background: rgba(10,10,10,0.9);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    width: 44px;
+    height: 44px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.sidebar-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+.sidebar-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.sidebar-toggle.open span:nth-child(2) { opacity: 0; }
+.sidebar-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 999;
+    backdrop-filter: blur(3px);
+}
+
+.sidebar-overlay.active { display: block; }
+
+/* Body offset to make room for sidebar */
+body {
+    padding-left: 220px;
 }
 
 /* --- Hero Section --- */
@@ -718,6 +817,20 @@ footer {
 /* --- RESPONSIVIDADE MOBILE --- */
 @media (max-width: 992px) {
     .container { padding: 0 20px; }
+
+    body { padding-left: 0 !important; }
+
+    .sidenav {
+        transform: translateX(-100%);
+    }
+
+    .sidenav.open {
+        transform: translateX(0);
+    }
+
+    .sidebar-toggle {
+        display: flex;
+    }
     
     #about .container {
         grid-template-columns: 1fr;
@@ -728,7 +841,7 @@ footer {
     .about-content h2 { text-align: center; }
 
     .about-visual {
-        order: -1; /* Imagem/Logo vem antes do texto no mobile */
+        order: -1;
     }
 
     .about-visual div {
@@ -737,7 +850,6 @@ footer {
 }
 
 @media (max-width: 768px) {
-    .nav-links { display: none; } /* Opcional: Simplificar para mobile */
     
     .hero-content h1 {
         font-size: 3rem !important;

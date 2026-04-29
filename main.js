@@ -1,21 +1,67 @@
-// --- Header Scroll & Progress Bar ---
-const header = document.getElementById('header');
-const progressBar = document.querySelector('.scroll-progress');
+// --- Sidenav Hamburger Toggle (Mobile) ---
+const sidebarToggle = document.getElementById('sidebarToggle');
+const sidenav = document.getElementById('sidenav');
+const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+function openSidebar() {
+    sidenav.classList.add('open');
+    sidebarToggle.classList.add('open');
+    sidebarOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeSidebar() {
+    sidenav.classList.remove('open');
+    sidebarToggle.classList.remove('open');
+    sidebarOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+if (sidebarToggle) {
+    sidebarToggle.addEventListener('click', () => {
+        sidenav.classList.contains('open') ? closeSidebar() : openSidebar();
+    });
+}
+
+if (sidebarOverlay) {
+    sidebarOverlay.addEventListener('click', closeSidebar);
+}
+
+// Fecha sidebar ao clicar em um link (mobile)
+document.querySelectorAll('.sidenav-item').forEach(link => {
+    link.addEventListener('click', () => {
+        if (window.innerWidth <= 992) closeSidebar();
+    });
+});
+
+// --- Active Sidenav Link on Scroll ---
+const sections = document.querySelectorAll('section[id]');
+const sidenavItems = document.querySelectorAll('.sidenav-item');
 
 window.addEventListener('scroll', () => {
-    // Header effect
-    if (window.scrollY > 80) {
-        header.classList.add('scrolled');
-    } else {
-        header.classList.remove('scrolled');
-    }
+    let current = '';
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (window.scrollY >= sectionTop) {
+            current = section.getAttribute('id');
+        }
+    });
+
+    sidenavItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.dataset.section === current) {
+            item.classList.add('active');
+        }
+    });
 
     // Progress bar
     const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
     const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
     const scrolled = (winScroll / height) * 100;
-    if (progressBar) progressBar.style.width = scrolled + "%";
+    const progressBar = document.querySelector('.scroll-progress');
+    if (progressBar) progressBar.style.width = scrolled + '%';
 });
+
 
 // --- Reveal Animations (Intersection Observer) ---
 const observerOptions = {
@@ -27,8 +73,6 @@ const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add('active');
-            
-            // Staggered children if the element has children with 'reveal'
             const children = entry.target.querySelectorAll('.reveal-child');
             children.forEach((child, index) => {
                 child.style.transitionDelay = `${index * 0.15}s`;
@@ -40,28 +84,6 @@ const observer = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach(el => {
     observer.observe(el);
-});
-
-// --- Simple Active Nav Link ---
-const sections = document.querySelectorAll('section');
-const navLinks = document.querySelectorAll('.nav-links a');
-
-window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (pageYOffset >= sectionTop - 150) {
-            current = section.getAttribute('id');
-        }
-    });
-
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href').includes(current)) {
-            link.classList.add('active');
-        }
-    });
 });
 
 // --- Smooth Scroll for all anchors ---
